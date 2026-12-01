@@ -5,7 +5,7 @@ import { useSiteStore } from '../../store/siteStore';
  * Injects site-wide third-party scripts configured by the site owner in
  * Admin → Settings: Google Analytics (gtag.js), Google AdSense, and Adsterra.
  *
- * Scripts come ONLY from the admin-controlled site settings — never from
+ * Scripts come ONLY from the admin-controlled site settings, never from
  * URLs or visitor input. Each unique script is injected at most once per
  * page load, guarded by a module-level set plus a data attribute.
  */

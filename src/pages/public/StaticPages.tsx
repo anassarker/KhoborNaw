@@ -19,14 +19,14 @@ export const AboutPage: React.FC = () => {
   const { settings } = useSiteStore();
   return (
     <PageWrapper>
-      <Seo title="About Us" description="About খবরনাও — an independent Bangladesh-focused digital news outlet covering Bangladesh and world news." path="/about" />
+      <Seo title="About Us" description="About খবরনাও, an independent Bangladesh-focused digital news outlet covering Bangladesh and world news." path="/about" />
       <h1 className="text-4xl font-black text-white mb-6">About {settings.site_name}</h1>
       <div className="prose prose-invert max-w-none">
         <p className="text-gray-300 text-lg leading-relaxed mb-6">
           Welcome to <strong className="text-white">{settings.site_name}</strong> – an independent digital newsroom
           bringing you the latest Bangladesh and world news, breaking stories, and in-depth reporting.
           From our newsroom in Dhaka, our journalists and district correspondents across Bangladesh work
-          around the clock to cover the stories that matter — at home and for Bangladeshis living abroad.
+          around the clock to cover the stories that matter, at home and for Bangladeshis living abroad.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 my-8">
           {[
@@ -65,7 +65,7 @@ export const AboutPage: React.FC = () => {
         </p>
         <h2 className="text-2xl font-bold text-white mb-4">Corrections Policy</h2>
         <p className="text-gray-300 leading-relaxed">
-          Accuracy matters to us. When we make a mistake, we correct it promptly and transparently —
+          Accuracy matters to us. When we make a mistake, we correct it promptly and transparently:
           updated articles note what was changed and when. If you spot an error, please contact us at{' '}
           {settings.contact_email} and our editors will review it.
         </p>

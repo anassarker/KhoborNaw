@@ -374,7 +374,7 @@ export const NewsManager: React.FC = () => {
               <span className="flex flex-col items-center gap-2 text-sm text-gray-400">
                 <Upload size={22} />
                 <span className="font-medium text-gray-200">Drop an image here or choose a file</span>
-                <span>JPG, PNG, or WebP — maximum 8 MB</span>
+                <span>JPG, PNG, or WebP, maximum 8 MB</span>
               </span>
             </label>
           </div>

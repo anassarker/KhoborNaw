@@ -64,7 +64,7 @@ export const NewsPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-950">
-      <Seo title="Latest News" description="The latest news and top stories from খবরনাও — Bangladesh, politics, sports, international, business and entertainment coverage." path="/news" />
+      <Seo title="Latest News" description="The latest news and top stories from খবরনাও, Bangladesh, politics, sports, international, business and entertainment coverage." path="/news" />
       <Navbar />
 
       <div className="pt-16">
@@ -126,7 +126,7 @@ export const NewsPage: React.FC = () => {
             />
             {selectedDate && (
               <>
-                <span className="text-sm text-gray-300">{dateLabel(selectedDate)} — {filtered.length}টি খবর</span>
+                <span className="text-sm text-gray-300">{dateLabel(selectedDate)} · {filtered.length}টি খবর</span>
                 <button
                   onClick={() => pickDate('')}
                   className="flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium bg-gray-800 text-gray-400 hover:text-white transition-colors"

@@ -9,7 +9,7 @@ export function isUuid(value: string | undefined | null): boolean {
 }
 
 export const commentService = {
-  /** Public read path — RLS only exposes approved comments to anonymous visitors. */
+  /** Public read path, RLS only exposes approved comments to anonymous visitors. */
   async getApprovedComments(postId: string): Promise<Comment[]> {
     const { data, error } = await supabase
       .from('comments')
@@ -21,7 +21,7 @@ export const commentService = {
     return (data || []) as Comment[];
   },
 
-  /** Public write path — always inserted unapproved; an admin moderates it later. */
+  /** Public write path, always inserted unapproved; an admin moderates it later. */
   async submitComment(input: {
     post_id: string;
     author_name: string;
@@ -43,7 +43,7 @@ export const commentService = {
     return data as Comment;
   },
 
-  /** Admin read path — RLS lets admins (public.is_admin()) see every comment. */
+  /** Admin read path, RLS lets admins (public.is_admin()) see every comment. */
   async getAllComments(): Promise<Comment[]> {
     const { data, error } = await supabase
       .from('comments')

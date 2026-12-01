@@ -14,7 +14,7 @@ import { SITE_URL } from '../../lib/site';
 import type { Post, Comment } from '../../lib/supabase';
 import { format } from 'date-fns';
 
-// localStorage fallback for comments on mock (non-UUID) articles — mirrors the
+// localStorage fallback for comments on mock (non-UUID) articles, mirrors the
 // previous BlogDetailPage behaviour without depending on the mock data service.
 const LOCAL_COMMENTS_KEY = 'খবরনাও_comments';
 
@@ -31,7 +31,7 @@ function saveLocalComments(comments: Comment[]) {
   try {
     localStorage.setItem(LOCAL_COMMENTS_KEY, JSON.stringify(comments));
   } catch {
-    // storage unavailable — comment simply won't persist locally
+    // storage unavailable, comment simply won't persist locally
   }
 }
 
@@ -305,7 +305,7 @@ export const ArticlePage: React.FC = () => {
 
                 {commentSubmitted && (
                   <p className="mb-4 text-sm text-green-400 bg-green-900/20 border border-green-800/40 rounded-lg px-3 py-2.5">
-                    Thanks — your comment is awaiting moderation.
+                    Thanks, your comment is awaiting moderation.
                   </p>
                 )}
                 {commentError && (

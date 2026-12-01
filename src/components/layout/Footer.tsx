@@ -41,7 +41,7 @@ export const Footer: React.FC = () => {
               <span className="text-xl font-bold text-white">{settings.site_name}</span>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-4">
-              {settings.site_tagline || 'Latest Bangladesh & world news, breaking stories and in-depth reporting — around the clock.'}
+              {settings.site_tagline || 'Latest Bangladesh & world news, breaking stories and in-depth reporting, around the clock.'}
             </p>
             <div className="flex items-center gap-2 flex-wrap">
               {settings.social_facebook && (
