@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-Sitemap: https://khobornaw.netlify.app/sitemap.xml
+Sitemap: https://khobornaw.pages.dev/sitemap.xml

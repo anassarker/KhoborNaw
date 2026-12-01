@@ -1,7 +1,7 @@
 // Dynamic sitemap for NewsToday - generated live from the posts table.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-const BASE = "https://khobornaw.netlify.app";
+const BASE = "https://khobornaw.pages.dev";
 
 Deno.serve(async () => {
   const supabase = createClient(
