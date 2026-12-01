@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { TrendingUp, ChevronRight, Clock, Zap, Newspaper, Briefcase } from 'lucide-react';
+import { TrendingUp, ChevronRight, Clock, Zap, Newspaper, Briefcase, Clapperboard } from 'lucide-react';
 import { Navbar } from '../../components/layout/Navbar';
 import { Footer } from '../../components/layout/Footer';
 import { PostCard } from '../../components/shared/PostCard';
@@ -14,7 +14,7 @@ import { supabaseService } from '../../lib/supabaseService';
 import type { Post, Category, Job } from '../../lib/supabase';
 import { format } from 'date-fns';
 
-const SECTION_SLUGS = ['bangladesh', 'sports', 'international', 'entertainment'];
+const SECTION_SLUGS = ['bangladesh', 'sports', 'international'];
 
 export const HomePage: React.FC = () => {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -55,6 +55,11 @@ export const HomePage: React.FC = () => {
     const sectionPosts = posts.filter(p => p.category_id === category.id).slice(0, 4);
     return sectionPosts.length > 0 ? { category, posts: sectionPosts } : null;
   };
+
+  const entertainmentCategory = categories.find(c => c.slug === 'entertainment');
+  const entertainmentPosts = entertainmentCategory
+    ? posts.filter(p => p.category_id === entertainmentCategory.id).slice(0, 5)
+    : [];
 
   return (
     <div className="min-h-screen bg-gray-950">
@@ -215,6 +220,79 @@ export const HomePage: React.FC = () => {
                   {jobs.slice(0, 4).map(job => (
                     <JobCard key={job.id} job={job} />
                   ))}
+                </div>
+              </section>
+            )}
+
+            {/* Entertainment — dedicated section for film, TV, music & star news */}
+            {entertainmentPosts.length > 0 && (
+              <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 bg-pink-600/20 rounded-lg flex items-center justify-center">
+                      <Clapperboard size={16} className="text-pink-400" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-bold text-white">বিনোদন</h2>
+                      <p className="text-xs text-gray-500">চলচ্চিত্র, নাটক, গান আর তারকাদের সব খবর</p>
+                    </div>
+                  </div>
+                  <Link to="/category/entertainment" className="flex items-center gap-1 text-sm text-pink-400 hover:text-pink-300 transition-colors">
+                    সব বিনোদন খবর <ChevronRight size={16} />
+                  </Link>
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
+                  {/* Featured entertainment story */}
+                  <Link
+                    to={`/news/${entertainmentPosts[0].slug}`}
+                    className={`group relative rounded-2xl overflow-hidden border border-gray-800 min-h-[320px] flex items-end ${entertainmentPosts.length > 1 ? 'lg:col-span-3' : 'lg:col-span-5'}`}
+                  >
+                    <img
+                      src={entertainmentPosts[0].featured_image}
+                      alt={entertainmentPosts[0].title}
+                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/40 to-transparent" />
+                    <div className="relative p-6">
+                      <span className="inline-block text-xs font-bold text-white bg-pink-600 px-3 py-1 rounded-full mb-3">বিনোদন</span>
+                      <h3 className="text-2xl font-black text-white leading-tight mb-2 group-hover:text-pink-200 transition-colors">
+                        {entertainmentPosts[0].title}
+                      </h3>
+                      {entertainmentPosts[0].excerpt && (
+                        <p className="text-gray-300 text-sm leading-relaxed line-clamp-2">{entertainmentPosts[0].excerpt}</p>
+                      )}
+                      <p className="text-xs text-gray-400 mt-3">
+                        {entertainmentPosts[0].created_at ? format(new Date(entertainmentPosts[0].created_at), 'MMMM dd, yyyy') : ''}
+                      </p>
+                    </div>
+                  </Link>
+                  {/* More entertainment stories */}
+                  {entertainmentPosts.length > 1 && (
+                    <div className="lg:col-span-2 flex flex-col gap-4">
+                      {entertainmentPosts.slice(1, 5).map(post => (
+                        <Link
+                          key={post.id}
+                          to={`/news/${post.slug}`}
+                          className="group flex items-center gap-4 bg-gray-900 border border-gray-800 rounded-xl p-3 hover:border-pink-600/50 transition-colors flex-1"
+                        >
+                          <img
+                            src={post.featured_image}
+                            alt={post.title}
+                            className="w-24 h-16 object-cover rounded-lg flex-shrink-0"
+                            loading="lazy"
+                          />
+                          <div>
+                            <h4 className="text-sm font-semibold text-gray-200 group-hover:text-pink-300 transition-colors line-clamp-2 leading-snug">
+                              {post.title}
+                            </h4>
+                            <p className="text-xs text-gray-500 mt-1">
+                              {post.created_at ? format(new Date(post.created_at), 'MMM dd, yyyy') : ''}
+                            </p>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </section>
             )}
