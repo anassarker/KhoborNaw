@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { Newspaper, Search } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Newspaper, Search, CalendarDays, X } from 'lucide-react';
 import { Navbar } from '../../components/layout/Navbar';
 import { Footer } from '../../components/layout/Footer';
 import { PostCard } from '../../components/shared/PostCard';
@@ -10,12 +10,31 @@ import { Seo } from '../../components/shared/Seo';
 import { supabaseService } from '../../lib/supabaseService';
 import type { Post, Category } from '../../lib/supabase';
 
+/** YYYY-MM-DD of an instant in the Asia/Dhaka calendar. */
+const dhakaDateStr = (d: Date): string =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+
+const todayDhaka = (): string => dhakaDateStr(new Date());
+const yesterdayDhaka = (): string => dhakaDateStr(new Date(Date.now() - 24 * 60 * 60 * 1000));
+
+/** Human label like "30 November 2026" for a YYYY-MM-DD Dhaka date. */
+const dateLabel = (ymd: string): string =>
+  new Date(`${ymd}T12:00:00+06:00`).toLocaleDateString('en-GB', { timeZone: 'Asia/Dhaka', day: 'numeric', month: 'long', year: 'numeric' });
+
 export const NewsPage: React.FC = () => {
   const [posts, setPosts] = useState<Post[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedDate = searchParams.get('date') ?? '';
+
+  const pickDate = (ymd: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (ymd) next.set('date', ymd); else next.delete('date');
+    setSearchParams(next, { preventScrollReset: true });
+  };
 
   useEffect(() => {
     setLoading(true);
@@ -29,6 +48,7 @@ export const NewsPage: React.FC = () => {
 
   const q = searchQuery.trim().toLowerCase();
   const filtered = posts.filter(p => {
+    if (selectedDate && dhakaDateStr(new Date(p.created_at)) !== selectedDate) return false;
     if (selectedCategory !== 'all' && p.category_id !== selectedCategory) return false;
     if (q) {
       const inTitle = (p.title ?? '').toLowerCase().includes(q);
@@ -77,6 +97,44 @@ export const NewsPage: React.FC = () => {
                 className="w-full bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
+          </div>
+
+          {/* Date Archive */}
+          <div className="flex flex-wrap items-center gap-2 mb-6">
+            <span className="flex items-center gap-1.5 text-sm text-gray-400 mr-1">
+              <CalendarDays size={16} className="text-red-500" /> তারিখের খবর:
+            </span>
+            <button
+              onClick={() => pickDate(todayDhaka())}
+              className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${selectedDate === todayDhaka() ? 'bg-red-600 text-white' : 'bg-gray-800 text-gray-400 hover:text-white'}`}
+            >
+              আজ
+            </button>
+            <button
+              onClick={() => pickDate(yesterdayDhaka())}
+              className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${selectedDate === yesterdayDhaka() ? 'bg-red-600 text-white' : 'bg-gray-800 text-gray-400 hover:text-white'}`}
+            >
+              গতকাল
+            </button>
+            <input
+              type="date"
+              value={selectedDate}
+              max={todayDhaka()}
+              onChange={(e) => pickDate(e.target.value)}
+              className="bg-gray-800 border border-gray-700 rounded-lg text-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 [color-scheme:dark]"
+              aria-label="Pick a date to see that day's news"
+            />
+            {selectedDate && (
+              <>
+                <span className="text-sm text-gray-300">{dateLabel(selectedDate)} — {filtered.length}টি খবর</span>
+                <button
+                  onClick={() => pickDate('')}
+                  className="flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium bg-gray-800 text-gray-400 hover:text-white transition-colors"
+                >
+                  <X size={14} /> সব তারিখ
+                </button>
+              </>
+            )}
           </div>
 
           {/* Category Pills */}
@@ -129,7 +187,7 @@ export const NewsPage: React.FC = () => {
                   {filtered.length === 0 && (
                     <div className="text-center py-20">
                       <Newspaper size={48} className="text-gray-700 mx-auto mb-4" />
-                      <p className="text-gray-400">No articles found</p>
+                      <p className="text-gray-400">{selectedDate ? `এই তারিখে কোনো খবর পাওয়া যায়নি (${dateLabel(selectedDate)})` : 'No articles found'}</p>
                     </div>
                   )}
                 </>
