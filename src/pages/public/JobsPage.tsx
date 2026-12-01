@@ -24,7 +24,7 @@ export const JobsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-950">
       <Seo
-        title="চাকরির বিজ্ঞপ্তি – সরকারি ও বেসরকারি চাকরির খবর | খবরনাও"
+        title="চাকরির খবর – সরকারি ও বেসরকারি চাকরির বিজ্ঞপ্তি | খবরনাও"
         description="বাংলাদেশের সর্বশেষ সরকারি, ব্যাংক, এনজিও ও বেসরকারি চাকরির বিজ্ঞপ্তি — আবেদনের শেষ তারিখ, পদসংখ্যা, বিস্তারিত ও অনলাইন আবেদনের লিংকসহ।"
         path="/jobs"
       />
@@ -35,7 +35,7 @@ export const JobsPage: React.FC = () => {
             <div className="w-10 h-10 bg-emerald-600/20 rounded-xl flex items-center justify-center">
               <Briefcase size={20} className="text-emerald-400" />
             </div>
-            <h1 className="text-3xl font-black text-white">চাকরির বিজ্ঞপ্তি</h1>
+            <h1 className="text-3xl font-black text-white">চাকরির খবর</h1>
           </div>
           <p className="text-gray-400 mb-8">সর্বশেষ সরকারি ও বেসরকারি চাকরির খবর — প্রতিটি বিজ্ঞপ্তিতে আবেদনের শেষ তারিখ ও কতদিন বাকি আছে দেখে নিন।</p>
 
@@ -83,7 +83,7 @@ export const JobDetailPage: React.FC = () => {
           ) : (
             <>
               <Seo
-                title={`${job.title} | খবরনাও চাকরি`}
+                title={`${job.title} | খবরনাও চাকরির খবর`}
                 description={job.description.slice(0, 155)}
                 path={`/jobs/${job.slug}`}
                 jsonLd={{

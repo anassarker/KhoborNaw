@@ -77,7 +77,7 @@ export const Footer: React.FC = () => {
               {[
                 { label: 'Home', href: '/' },
                 { label: 'News', href: '/news' },
-                { label: 'Jobs', href: '/jobs' },
+                { label: 'চাকরির খবর', href: '/jobs' },
                 { label: 'About Us', href: '/about' },
                 { label: 'Contact', href: '/contact' },
                 { label: 'Privacy Policy', href: '/privacy' },
@@ -116,7 +116,7 @@ export const Footer: React.FC = () => {
                   className="flex items-center gap-2 text-gray-400 hover:text-red-400 text-sm transition-colors"
                 >
                   <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: '#10b981' }} />
-                  চাকরি
+                  চাকরির খবর
                 </Link>
               </li>
             </ul>

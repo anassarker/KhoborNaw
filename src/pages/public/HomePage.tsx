@@ -208,12 +208,12 @@ export const HomePage: React.FC = () => {
                       <Briefcase size={16} className="text-emerald-400" />
                     </div>
                     <div>
-                      <h2 className="text-xl font-bold text-white">আজকের চাকরির বিজ্ঞপ্তি</h2>
+                      <h2 className="text-xl font-bold text-white">চাকরির খবর</h2>
                       <p className="text-xs text-gray-500">সরকারি ও বেসরকারি চাকরির সর্বশেষ খবর</p>
                     </div>
                   </div>
                   <Link to="/jobs" className="flex items-center gap-1 text-sm text-emerald-400 hover:text-emerald-300 transition-colors">
-                    সব চাকরি <ChevronRight size={16} />
+                    সব চাকরির খবর <ChevronRight size={16} />
                   </Link>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

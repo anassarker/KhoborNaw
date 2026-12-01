@@ -220,7 +220,7 @@ export const NewsPage: React.FC = () => {
                   >
                     <div className="flex items-center gap-2.5">
                       <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#10b981' }} />
-                      <span className="text-sm text-gray-400 group-hover:text-white">চাকরি</span>
+                      <span className="text-sm text-gray-400 group-hover:text-white">চাকরির খবর</span>
                     </div>
                     <span className="text-xs text-gray-600 group-hover:text-gray-400">→</span>
                   </Link>
