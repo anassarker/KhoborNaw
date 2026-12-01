@@ -64,12 +64,12 @@ export const Dashboard: React.FC = () => {
   }, []);
 
   const statCards = [
-    { label: 'Total Articles', value: stats.totalArticles, icon: Newspaper, color: 'red', link: '/admin/posts' },
-    { label: 'Published', value: stats.published, icon: CheckCircle2, color: 'green', link: '/admin/posts' },
-    { label: 'Drafts', value: stats.drafts, icon: FileEdit, color: 'purple', link: '/admin/posts' },
-    { label: 'Categories', value: stats.totalCategories, icon: Tag, color: 'orange', link: '/admin/categories' },
-    { label: 'Comments (pending)', value: stats.pendingComments, icon: MessageCircle, color: 'pink', link: '/admin/comments' },
-    { label: 'Total Views', value: stats.totalViews.toLocaleString(), icon: Eye, color: 'blue', link: '/admin/analytics' },
+    { label: 'Total Articles', value: stats.totalArticles, icon: Newspaper, color: 'red', link: '/hexa-panel/posts' },
+    { label: 'Published', value: stats.published, icon: CheckCircle2, color: 'green', link: '/hexa-panel/posts' },
+    { label: 'Drafts', value: stats.drafts, icon: FileEdit, color: 'purple', link: '/hexa-panel/posts' },
+    { label: 'Categories', value: stats.totalCategories, icon: Tag, color: 'orange', link: '/hexa-panel/categories' },
+    { label: 'Comments (pending)', value: stats.pendingComments, icon: MessageCircle, color: 'pink', link: '/hexa-panel/comments' },
+    { label: 'Total Views', value: stats.totalViews.toLocaleString(), icon: Eye, color: 'blue', link: '/hexa-panel/analytics' },
   ];
 
   const colorMap: Record<string, string> = {
@@ -92,7 +92,7 @@ export const Dashboard: React.FC = () => {
           <h2 className="text-2xl font-black text-white">Dashboard</h2>
           <p className="text-gray-400 text-sm mt-0.5">Welcome back! Here's what's happening on খবরনাও.</p>
         </div>
-        <Link to="/admin/posts" className="flex items-center gap-1.5 px-3 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg transition-colors">
+        <Link to="/hexa-panel/posts" className="flex items-center gap-1.5 px-3 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg transition-colors">
           <Plus size={15} /> New Article
         </Link>
       </div>
@@ -117,10 +117,10 @@ export const Dashboard: React.FC = () => {
       {/* Quick Actions */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
         {[
-          { label: 'New Article', href: '/admin/posts', icon: Newspaper, color: 'bg-red-600 hover:bg-red-700' },
-          { label: 'Add Category', href: '/admin/categories', icon: Tag, color: 'bg-green-600 hover:bg-green-700' },
-          { label: 'Review Comments', href: '/admin/comments', icon: MessageCircle, color: 'bg-pink-600 hover:bg-pink-700' },
-          { label: 'View Analytics', href: '/admin/analytics', icon: TrendingUp, color: 'bg-blue-600 hover:bg-blue-700' },
+          { label: 'New Article', href: '/hexa-panel/posts', icon: Newspaper, color: 'bg-red-600 hover:bg-red-700' },
+          { label: 'Add Category', href: '/hexa-panel/categories', icon: Tag, color: 'bg-green-600 hover:bg-green-700' },
+          { label: 'Review Comments', href: '/hexa-panel/comments', icon: MessageCircle, color: 'bg-pink-600 hover:bg-pink-700' },
+          { label: 'View Analytics', href: '/hexa-panel/analytics', icon: TrendingUp, color: 'bg-blue-600 hover:bg-blue-700' },
         ].map(({ label, href, icon: Icon, color }) => (
           <Link
             key={label}
@@ -140,7 +140,7 @@ export const Dashboard: React.FC = () => {
             <h3 className="font-semibold text-white flex items-center gap-2">
               <Newspaper size={16} className="text-red-400" /> Recent Articles
             </h3>
-            <Link to="/admin/posts" className="text-xs text-red-400 hover:text-red-300">View All</Link>
+            <Link to="/hexa-panel/posts" className="text-xs text-red-400 hover:text-red-300">View All</Link>
           </div>
           <div className="divide-y divide-gray-800">
             {articles.map((post) => (

@@ -139,7 +139,7 @@ export const SettingsManager: React.FC = () => {
             <div className="space-y-5">
               <div className="bg-blue-900/20 border border-blue-800/30 rounded-xl p-4">
                 <p className="text-blue-300 text-sm">
-                  💡 Use the <a href="/admin/ads" className="underline">Advertisement Manager</a> for per-placement ad codes.
+                  💡 Use the <a href="/hexa-panel/ads" className="underline">Advertisement Manager</a> for per-placement ad codes.
                   These fields are for site-wide scripts (like AdSense verification).
                 </p>
               </div>

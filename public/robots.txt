@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /admin/
 
 Sitemap: https://khobornaw.pages.dev/sitemap.xml

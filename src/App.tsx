@@ -32,7 +32,7 @@ import type { SiteSettings } from './lib/supabase';
 const AdminGuard: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, isAdmin, loading } = useAuthStore();
   if (loading) return <LoadingScreen />;
-  if (!user) return <Navigate to="/admin/login" replace />;
+  if (!user) return <Navigate to="/hexa-panel/login" replace />;
   if (!isAdmin) return <Navigate to="/" replace />;
   return <>{children}</>;
 };
@@ -101,17 +101,17 @@ function App() {
           <Route path="/dmca" element={<DmcaPage />} />
 
           {/* Admin Routes */}
-          <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin" element={<AdminGuard><Dashboard /></AdminGuard>} />
-          <Route path="/admin/posts" element={<AdminGuard><NewsManager /></AdminGuard>} />
-          <Route path="/admin/posts/new" element={<AdminGuard><NewsManager /></AdminGuard>} />
-          <Route path="/admin/news" element={<AdminGuard><NewsManager /></AdminGuard>} />
-          <Route path="/admin/categories" element={<AdminGuard><CategoryManager /></AdminGuard>} />
-          <Route path="/admin/jobs" element={<AdminGuard><JobsManager /></AdminGuard>} />
-          <Route path="/admin/ads" element={<AdminGuard><AdsManager /></AdminGuard>} />
-          <Route path="/admin/comments" element={<AdminGuard><CommentsManager /></AdminGuard>} />
-          <Route path="/admin/analytics" element={<AdminGuard><Analytics /></AdminGuard>} />
-          <Route path="/admin/settings" element={<AdminGuard><SettingsManager /></AdminGuard>} />
+          <Route path="/hexa-panel/login" element={<AdminLogin />} />
+          <Route path="/hexa-panel" element={<AdminGuard><Dashboard /></AdminGuard>} />
+          <Route path="/hexa-panel/posts" element={<AdminGuard><NewsManager /></AdminGuard>} />
+          <Route path="/hexa-panel/posts/new" element={<AdminGuard><NewsManager /></AdminGuard>} />
+          <Route path="/hexa-panel/news" element={<AdminGuard><NewsManager /></AdminGuard>} />
+          <Route path="/hexa-panel/categories" element={<AdminGuard><CategoryManager /></AdminGuard>} />
+          <Route path="/hexa-panel/jobs" element={<AdminGuard><JobsManager /></AdminGuard>} />
+          <Route path="/hexa-panel/ads" element={<AdminGuard><AdsManager /></AdminGuard>} />
+          <Route path="/hexa-panel/comments" element={<AdminGuard><CommentsManager /></AdminGuard>} />
+          <Route path="/hexa-panel/analytics" element={<AdminGuard><Analytics /></AdminGuard>} />
+          <Route path="/hexa-panel/settings" element={<AdminGuard><SettingsManager /></AdminGuard>} />
 
           {/* Catch all */}
           <Route path="*" element={<NotFoundPage />} />

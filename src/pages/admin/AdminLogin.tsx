@@ -22,12 +22,12 @@ export const AdminLogin: React.FC = () => {
   if (authError) {
     setError(authError);
   } else {
-    navigate('/admin', { replace: true });
+    navigate('/hexa-panel', { replace: true });
   }
 
   setLoading(false);
   };
-  if (!authLoading && user && isAdmin) return <Navigate to="/admin" replace />;
+  if (!authLoading && user && isAdmin) return <Navigate to="/hexa-panel" replace />;
   if (!authLoading && user && !isAdmin) return <Navigate to="/" replace />;
     return (
     <div className="min-h-screen bg-gray-950 flex items-center justify-center p-4">

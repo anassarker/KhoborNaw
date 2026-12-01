@@ -13,14 +13,14 @@ interface AdminLayoutProps {
 }
 
 const navItems = [
-  { icon: LayoutDashboard, label: 'Dashboard', href: '/admin' },
-  { icon: Newspaper, label: 'News', href: '/admin/posts' },
-  { icon: Briefcase, label: 'Job Circulars', href: '/admin/jobs' },
-  { icon: Tag, label: 'Categories', href: '/admin/categories' },
-  { icon: MessageCircle, label: 'Comments', href: '/admin/comments' },
-  { icon: Megaphone, label: 'Ads', href: '/admin/ads' },
-  { icon: BarChart3, label: 'Analytics', href: '/admin/analytics' },
-  { icon: Settings, label: 'Settings', href: '/admin/settings' },
+  { icon: LayoutDashboard, label: 'Dashboard', href: '/hexa-panel' },
+  { icon: Newspaper, label: 'News', href: '/hexa-panel/posts' },
+  { icon: Briefcase, label: 'Job Circulars', href: '/hexa-panel/jobs' },
+  { icon: Tag, label: 'Categories', href: '/hexa-panel/categories' },
+  { icon: MessageCircle, label: 'Comments', href: '/hexa-panel/comments' },
+  { icon: Megaphone, label: 'Ads', href: '/hexa-panel/ads' },
+  { icon: BarChart3, label: 'Analytics', href: '/hexa-panel/analytics' },
+  { icon: Settings, label: 'Settings', href: '/hexa-panel/settings' },
 ];
 
 export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
@@ -31,7 +31,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
 
   const handleSignOut = async () => {
     await signOut();
-    navigate('/admin/login');
+    navigate('/hexa-panel/login');
   };
 
   const SidebarContent = () => (
@@ -52,7 +52,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       {/* Nav */}
       <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
         {navItems.map(({ icon: Icon, label, href }) => {
-          const isActive = location.pathname === href || (href !== '/admin' && location.pathname.startsWith(href));
+          const isActive = location.pathname === href || (href !== '/hexa-panel' && location.pathname.startsWith(href));
           return (
             <Link
               key={href}
@@ -131,7 +131,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           </button>
           <div className="flex-1">
             <h1 className="text-base font-semibold text-white">
-              {navItems.find(n => n.href === location.pathname || (n.href !== '/admin' && location.pathname.startsWith(n.href)))?.label || 'Dashboard'}
+              {navItems.find(n => n.href === location.pathname || (n.href !== '/hexa-panel' && location.pathname.startsWith(n.href)))?.label || 'Dashboard'}
             </h1>
           </div>
           <Link to="/" className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs text-gray-400 hover:text-white border border-gray-700 hover:border-gray-600 rounded-lg transition-colors">
