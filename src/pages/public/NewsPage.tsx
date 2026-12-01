@@ -214,6 +214,16 @@ export const NewsPage: React.FC = () => {
                       <span className="text-xs text-gray-600 group-hover:text-gray-400">{cat.post_count || 0}</span>
                     </button>
                   ))}
+                  <Link
+                    to="/jobs"
+                    className="w-full flex items-center justify-between p-2.5 rounded-lg hover:bg-gray-800 transition-colors group"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#10b981' }} />
+                      <span className="text-sm text-gray-400 group-hover:text-white">চাকরি</span>
+                    </div>
+                    <span className="text-xs text-gray-600 group-hover:text-gray-400">→</span>
+                  </Link>
                 </div>
               </div>
 
