@@ -1,0 +1,11 @@
+# ads.txt — authorized digital sellers for KhoborNow
+#
+# This file is a placeholder. After your Google AdSense account is approved,
+# replace these comment lines with your real ads.txt line from AdSense
+# (Sites → ads.txt), which looks like:
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+#
+# Replace pub-XXXXXXXXXXXXXXXX with your own publisher ID, remove the
+# leading "# " from that line, save, and redeploy so the file is served
+# at https://<your-domain>/ads.txt
