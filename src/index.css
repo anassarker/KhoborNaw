@@ -2,6 +2,13 @@
 
 :root {
   --font-sans: 'Inter', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+  --font-display: 'Baloo Da 2', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+}
+
+/* Headlines in an eye-pleasing Bangla display font (Hexa's standing preference) */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.3;
 }
 
 * {
