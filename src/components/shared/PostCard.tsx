@@ -35,7 +35,7 @@ export const PostCard: React.FC<PostCardProps> = ({ post, featured = false }) =>
           <p className="text-gray-300 text-sm line-clamp-2 mb-3">{post.excerpt}</p>
           <div className="flex items-center gap-3 text-xs text-gray-400">
             <span className="flex items-center gap-1"><Calendar size={11} />{formattedDate}</span>
-            <span className="flex items-center gap-1"><Eye size={11} />{(post.views ?? 0).toLocaleString()} views</span>
+            <span className="flex items-center gap-1"><Eye size={11} />{`${(post.views ?? 0).toLocaleString()} views`}</span>
           </div>
         </div>
       </Link>
@@ -67,7 +67,7 @@ export const PostCard: React.FC<PostCardProps> = ({ post, featured = false }) =>
             <Calendar size={11} />{formattedDate}
           </span>
           <div className="flex items-center gap-2">
-            <span className="flex items-center gap-1"><Eye size={11} />{(post.views ?? 0).toLocaleString()}</span>
+            <span className="flex items-center gap-1"><Eye size={11} />{`${(post.views ?? 0).toLocaleString()} views`}</span>
             {(post.tags ?? []).length > 0 && (
               <span className="flex items-center gap-1"><Tag size={11} />{(post.tags ?? [])[0]}</span>
             )}

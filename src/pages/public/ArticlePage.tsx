@@ -224,7 +224,7 @@ export const ArticlePage: React.FC = () => {
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Eye size={13} />
-                  {(post.views ?? 0).toLocaleString()} views
+                  {`${(post.views ?? 0).toLocaleString()} views`}
                 </span>
                 <button onClick={handleShare} className="flex items-center gap-1.5 text-red-400 hover:text-red-300 transition-colors">
                   <Share2 size={13} /> Share
@@ -361,7 +361,7 @@ export const ArticlePage: React.FC = () => {
                       <span className="text-xl font-black text-gray-700 leading-none">{i + 1}</span>
                       <div>
                         <Link to={`/news/${p.slug}`} className="text-sm text-gray-400 hover:text-white line-clamp-2 transition-colors">{p.title}</Link>
-                        <p className="text-xs text-gray-600 mt-0.5">{(p.views ?? 0).toLocaleString()} views</p>
+                        <p className="text-xs text-gray-600 mt-0.5">{`${(p.views ?? 0).toLocaleString()} views`}</p>
                       </div>
                     </div>
                   ))}

@@ -123,7 +123,7 @@ export const HomePage: React.FC = () => {
                     <div className="flex items-center gap-4 text-sm text-gray-400 mb-6">
                       <span>{topStory.created_at ? format(new Date(topStory.created_at), 'MMMM dd, yyyy') : ''}</span>
                       <span>•</span>
-                      <span>{(topStory.views ?? 0).toLocaleString()} views</span>
+                      <span>{`${(topStory.views ?? 0).toLocaleString()} views`}</span>
                     </div>
                     <Link
                       to={`/news/${topStory.slug}`}
@@ -187,7 +187,7 @@ export const HomePage: React.FC = () => {
                               {post.title}
                             </h4>
                             <p className="text-xs text-gray-600 mt-1">
-                              {(post.views ?? 0).toLocaleString()} views
+                              {`${(post.views ?? 0).toLocaleString()} views`}
                               {post.created_at ? ` • ${format(new Date(post.created_at), 'MMM dd, yyyy')}` : ''}
                             </p>
                           </div>

@@ -20,12 +20,14 @@ export const Footer: React.FC = () => {
   const [latestPosts, setLatestPosts] = useState<Post[]>([]);
 
   useEffect(() => {
-    void Promise.all([supabaseService.getCategories(), contentService.getPosts()])
-      .then(([categoryData, postData]) => {
-        setCategories(categoryData.slice(0, 8));
-        setLatestPosts(postData.slice(0, 5));
-      })
-      .catch(error => console.error('Failed to load footer content', error));
+    // Load each column independently with a lightweight query, so a slow or
+    // failed request never leaves both footer columns empty.
+    void supabaseService.getCategories()
+      .then(categoryData => setCategories(categoryData.slice(0, 8)))
+      .catch(error => console.error('Failed to load footer categories', error));
+    void contentService.getLatestPosts(5)
+      .then(postData => setLatestPosts(postData.slice(0, 5)))
+      .catch(error => console.error('Failed to load footer latest news', error));
   }, []);
 
   return (

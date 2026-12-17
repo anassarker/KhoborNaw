@@ -24,6 +24,21 @@ export const contentService = {
     }, mockPosts.filter(p => p.status === 'published'));
   },
 
+  // Lightweight latest-posts query for small lists (footer etc.): only the
+  // fields those lists render, instead of every published post in full.
+  async getLatestPosts(limit = 5): Promise<Post[]> {
+    return withFallback(async () => {
+      const { data, error } = await supabase
+        .from('posts')
+        .select('id, slug, title, featured_image, created_at')
+        .eq('status', 'published')
+        .order('created_at', { ascending: false })
+        .limit(limit);
+      if (error) throw error;
+      return (data || []) as Post[];
+    }, mockPosts.filter(p => p.status === 'published').slice(0, limit));
+  },
+
   async getAds(position?: Ad['position']): Promise<Ad[]> {
     const fallback = position ? mockAds.filter(a => a.position === position && a.is_active) : mockAds;
     return withFallback(async () => {
