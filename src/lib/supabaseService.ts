@@ -50,7 +50,11 @@ export const supabaseService = {
   },
   async getJobs(publishedOnly = true): Promise<Job[]> {
     let query = supabase.from('jobs').select('*').order('deadline', { ascending: true });
-    if (publishedOnly) query = query.eq('status', 'published');
+    if (publishedOnly) {
+      // Public list hides expired circulars (deadline before today, Asia/Dhaka).
+      const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
+      query = query.eq('status', 'published').gte('deadline', today);
+    }
     const { data, error } = await query;
     if (error) throw error;
     return data as Job[];

@@ -21,9 +21,10 @@ function esc(s) {
 }
 
 export async function onRequest() {
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
   const [posts, jobs, cats] = await Promise.all([
     query("posts?select=slug,created_at&status=eq.published&order=created_at.desc&limit=1000"),
-    query("jobs?select=slug,created_at&status=eq.published&order=created_at.desc&limit=1000"),
+    query(`jobs?select=slug,created_at&status=eq.published&deadline=gte.${today}&order=created_at.desc&limit=1000`),
     query("categories?select=slug&limit=200"),
   ]);
   const urls = [];
