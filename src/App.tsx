@@ -9,7 +9,7 @@ import { NewsPage } from './pages/public/NewsPage';
 import { ArticlePage } from './pages/public/ArticlePage';
 import { SearchPage } from './pages/public/SearchPage';
 import { CategoryPage } from './pages/public/CategoryPage';
-import { JobsPage, JobDetailPage } from './pages/public/JobsPage';
+import { JobsPage, JobsRunningPage, JobDetailPage } from './pages/public/JobsPage';
 import { AboutPage, ContactPage, PrivacyPage, DmcaPage } from './pages/public/StaticPages';
 import { NotFoundPage } from './pages/public/NotFoundPage';
 
@@ -94,6 +94,7 @@ function App() {
           <Route path="/search" element={<SearchPage />} />
           <Route path="/category/:slug" element={<CategoryPage />} />
           <Route path="/jobs" element={<JobsPage />} />
+          <Route path="/jobs/running" element={<JobsRunningPage />} />
           <Route path="/jobs/:slug" element={<JobDetailPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />

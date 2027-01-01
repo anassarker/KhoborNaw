@@ -143,12 +143,123 @@ function pageData(kind, slug, rec) {
   };
 }
 
+const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+function toBn(n) {
+  return String(n).replace(/[0-9]/g, (d) => BN_DIGITS[Number(d)]);
+}
+function bnDate(iso) {
+  const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? toBn(`${m[3]}/${m[2]}/${m[1]}`) : esc(iso || "");
+}
+
+async function fetchRunningJobs() {
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
+  const url =
+    `${SUPABASE_URL}/rest/v1/jobs?select=title,organization,slug,total_posts,deadline` +
+    `&status=eq.published&deadline=gte.${today}&order=deadline.asc&limit=200`;
+  try {
+    const r = await fetch(url, {
+      headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!r.ok) return null;
+    const rows = await r.json();
+    return Array.isArray(rows) ? rows : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+// Hub: /jobs/running, চলমান নিয়োগ তালিকা, শেষ তারিখ অনুযায়ী সাজানো।
+async function runningJobsHub(context) {
+  const jobs = await fetchRunningJobs();
+  if (!jobs) return context.next();
+  const response = await context.next();
+  const contentType = response.headers.get("content-type") || "";
+  if (!response.ok || !contentType.includes("text/html")) return response;
+
+  const canonical = `${BASE}/jobs/running`;
+  const title = `চলমান সরকারি চাকরির নিয়োগ বিজ্ঞপ্তি: পদ ও শেষ তারিখ একসঙ্গে | ${SITE_NAME}`;
+  const description =
+    `বাংলাদেশের চলমান সরকারি, ব্যাংক, এনজিও ও বেসরকারি চাকরির নিয়োগ বিজ্ঞপ্তি এক পেজে। ` +
+    `এই মুহূর্তে ${toBn(jobs.length)}টি বিজ্ঞপ্তি চলমান, প্রতিটির প্রতিষ্ঠান, পদসংখ্যা ও আবেদনের শেষ তারিখসহ, শেষ তারিখ অনুযায়ী সাজানো।`;
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "চলমান সরকারি চাকরির নিয়োগ বিজ্ঞপ্তি",
+    description,
+    url: canonical,
+    numberOfItems: jobs.length,
+    itemListElement: jobs.slice(0, 50).map((j, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${BASE}/jobs/${encodeURIComponent(j.slug)}`,
+      name: cleanText(j.title),
+    })),
+  }).replace(/</g, "\\u003c");
+
+  const rows = jobs
+    .map(
+      (j) =>
+        `<tr><td><a href="/jobs/${esc(encodeURIComponent(j.slug))}">${esc(cleanText(j.title))}</a></td>` +
+        `<td>${esc(cleanText(j.organization))}</td>` +
+        `<td>${j.total_posts != null ? `${toBn(j.total_posts)}টি` : "বিজ্ঞপ্তি দেখুন"}</td>` +
+        `<td>${bnDate(j.deadline)}</td></tr>`
+    )
+    .join("");
+  const bodyHtml =
+    `<main style="max-width:960px;margin:0 auto;padding:96px 16px 48px">` +
+    `<h1>চলমান সরকারি চাকরির নিয়োগ বিজ্ঞপ্তি</h1>` +
+    `<p>বাংলাদেশের সরকারি, ব্যাংক, এনজিও ও বেসরকারি প্রতিষ্ঠানের চলমান চাকরির খবর এক পেজে। ` +
+    `এই মুহূর্তে ${toBn(jobs.length)}টি বিজ্ঞপ্তিতে আবেদন চলছে। তালিকাটি আবেদনের শেষ তারিখ অনুযায়ী সাজানো, ` +
+    `যেটির সময় সবচেয়ে কম বাকি সেটি সবার আগে। প্রতিটি বিজ্ঞপ্তির নামে ক্লিক করলে পদসংখ্যা, যোগ্যতা ও অনলাইনে আবেদনের লিংকসহ বিস্তারিত দেখতে পাবেন। ` +
+    `মেয়াদ শেষ হয়ে যাওয়া বিজ্ঞপ্তি এই তালিকা থেকে নিজে নিজে সরে যায়।</p>` +
+    `<table><thead><tr><th>বিজ্ঞপ্তি</th><th>প্রতিষ্ঠান</th><th>পদসংখ্যা</th><th>আবেদনের শেষ তারিখ</th></tr></thead>` +
+    `<tbody>${rows}</tbody></table>` +
+    `<p><a href="/jobs">সব চাকরির খবর দেখুন</a></p></main>`;
+
+  const setMeta = (value) => ({
+    element(el) {
+      el.setAttribute("content", value);
+    },
+  });
+  const rewritten = new HTMLRewriter()
+    .on("html", { element(el) { el.setAttribute("lang", "bn"); } })
+    .on("title", { element(el) { el.setInnerContent(title); } })
+    .on('meta[name="description"]', setMeta(description))
+    .on('link[rel="canonical"]', { element(el) { el.setAttribute("href", canonical); } })
+    .on('meta[property="og:title"]', setMeta(title))
+    .on('meta[property="og:description"]', setMeta(description))
+    .on('meta[property="og:type"]', setMeta("website"))
+    .on('meta[property="og:url"]', setMeta(canonical))
+    .on('meta[property="og:image"]', setMeta(DEFAULT_IMAGE))
+    .on('meta[name="twitter:title"]', setMeta(title))
+    .on('meta[name="twitter:description"]', setMeta(description))
+    .on('meta[name="twitter:image"]', setMeta(DEFAULT_IMAGE))
+    .on("head", {
+      element(el) {
+        el.append(`<script type="application/ld+json">${jsonLd}</script>`, { html: true });
+      },
+    })
+    .on("#root", { element(el) { el.setInnerContent(bodyHtml, { html: true }); } })
+    .transform(response);
+
+  const headers = new Headers(rewritten.headers);
+  headers.set("Cache-Control", "public, max-age=300, s-maxage=3600");
+  return new Response(rewritten.body, {
+    status: rewritten.status,
+    statusText: rewritten.statusText,
+    headers,
+  });
+}
+
 export async function onRequest(context) {
   const { request } = context;
   if (request.method !== "GET" && request.method !== "HEAD") {
     return context.next();
   }
   const url = new URL(request.url);
+  if (/^\/jobs\/running\/?$/.test(url.pathname)) return runningJobsHub(context);
   const match = url.pathname.match(/^\/(news|jobs)\/([^/]+)\/?$/);
   if (!match) return context.next();
 

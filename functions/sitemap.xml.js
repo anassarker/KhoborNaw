@@ -33,6 +33,7 @@ export async function onRequest() {
   add("/", "1.0", "hourly");
   add("/news", "0.9", "hourly");
   add("/jobs", "0.9", "daily");
+  add("/jobs/running", "0.9", "daily");
   add("/about", "0.5", "monthly");
   add("/contact", "0.5", "monthly");
   add("/privacy", "0.3", "yearly");

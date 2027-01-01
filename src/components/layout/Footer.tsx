@@ -80,6 +80,7 @@ export const Footer: React.FC = () => {
                 { label: 'Home', href: '/' },
                 { label: 'News', href: '/news' },
                 { label: 'চাকরির খবর', href: '/jobs' },
+                { label: 'চলমান নিয়োগ', href: '/jobs/running' },
                 { label: 'About Us', href: '/about' },
                 { label: 'Contact', href: '/contact' },
                 { label: 'Privacy Policy', href: '/privacy' },

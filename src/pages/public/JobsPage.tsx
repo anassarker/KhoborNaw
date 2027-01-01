@@ -37,7 +37,8 @@ export const JobsPage: React.FC = () => {
             </div>
             <h1 className="text-3xl font-black text-white">চাকরির খবর</h1>
           </div>
-          <p className="text-gray-400 mb-8">সর্বশেষ সরকারি ও বেসরকারি চাকরির খবর, প্রতিটি বিজ্ঞপ্তিতে আবেদনের শেষ তারিখ ও কতদিন বাকি আছে দেখে নিন।</p>
+          <p className="text-gray-400 mb-4">সর্বশেষ সরকারি ও বেসরকারি চাকরির খবর, প্রতিটি বিজ্ঞপ্তিতে আবেদনের শেষ তারিখ ও কতদিন বাকি আছে দেখে নিন।</p>
+          <p className="mb-8"><Link to="/jobs/running" className="text-emerald-400 font-semibold hover:text-emerald-300">চলমান সরকারি চাকরির নিয়োগ: পদ ও শেষ তারিখ একসঙ্গে দেখুন</Link></p>
 
           {loading ? (
             <p className="text-gray-400 text-center py-20">Loading jobs...</p>
@@ -48,6 +49,77 @@ export const JobsPage: React.FC = () => {
               {jobs.map(job => <JobCard key={job.id} job={job} />)}
             </div>
           )}
+        </div>
+      </div>
+      <Footer />
+    </div>
+  );
+};
+
+export const JobsRunningPage: React.FC = () => {
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    supabaseService.getJobs()
+      .then(setJobs)
+      .catch(err => console.warn('Jobs unavailable:', err))
+      .finally(() => setLoading(false));
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-gray-950">
+      <Seo
+        title="চলমান সরকারি চাকরির নিয়োগ বিজ্ঞপ্তি: পদ ও শেষ তারিখ একসঙ্গে | খবরনাও"
+        description="বাংলাদেশের চলমান সরকারি, ব্যাংক, এনজিও ও বেসরকারি চাকরির নিয়োগ বিজ্ঞপ্তি এক পেজে, প্রতিষ্ঠান, পদসংখ্যা ও আবেদনের শেষ তারিখসহ, শেষ তারিখ অনুযায়ী সাজানো।"
+        path="/jobs/running"
+      />
+      <Navbar />
+      <div className="pt-24 pb-16">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="w-10 h-10 bg-emerald-600/20 rounded-xl flex items-center justify-center">
+              <Briefcase size={20} className="text-emerald-400" />
+            </div>
+            <h1 className="text-3xl font-black text-white">চলমান সরকারি চাকরির নিয়োগ বিজ্ঞপ্তি</h1>
+          </div>
+          <p className="text-gray-400 mb-8">
+            বাংলাদেশের সরকারি, ব্যাংক, এনজিও ও বেসরকারি প্রতিষ্ঠানের চলমান চাকরির খবর এক পেজে।
+            {loading ? '' : ` এই মুহূর্তে ${toBn(jobs.length)}টি বিজ্ঞপ্তিতে আবেদন চলছে।`}
+            {' '}তালিকাটি আবেদনের শেষ তারিখ অনুযায়ী সাজানো, যেটির সময় সবচেয়ে কম বাকি সেটি সবার আগে।
+            মেয়াদ শেষ হয়ে যাওয়া বিজ্ঞপ্তি এই তালিকা থেকে নিজে নিজে সরে যায়।
+          </p>
+          {loading ? (
+            <p className="text-gray-400 text-center py-20">Loading jobs...</p>
+          ) : jobs.length === 0 ? (
+            <p className="text-gray-400 text-center py-20">এই মুহূর্তে কোনো চলমান বিজ্ঞপ্তি নেই। শীঘ্রই নতুন বিজ্ঞপ্তি যোগ হবে।</p>
+          ) : (
+            <div className="overflow-x-auto rounded-xl border border-gray-800">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="bg-gray-900 text-gray-300">
+                    <th className="px-4 py-3 font-semibold">বিজ্ঞপ্তি</th>
+                    <th className="px-4 py-3 font-semibold">প্রতিষ্ঠান</th>
+                    <th className="px-4 py-3 font-semibold whitespace-nowrap">পদসংখ্যা</th>
+                    <th className="px-4 py-3 font-semibold whitespace-nowrap">আবেদনের শেষ তারিখ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {jobs.map(job => (
+                    <tr key={job.id} className="border-t border-gray-800 hover:bg-gray-900/60">
+                      <td className="px-4 py-3">
+                        <Link to={`/jobs/${job.slug}`} className="text-emerald-300 font-medium hover:text-emerald-200">{job.title}</Link>
+                      </td>
+                      <td className="px-4 py-3 text-gray-300">{job.organization}</td>
+                      <td className="px-4 py-3 text-gray-300 whitespace-nowrap">{job.total_posts != null ? `${toBn(job.total_posts)}টি` : 'বিজ্ঞপ্তি দেখুন'}</td>
+                      <td className="px-4 py-3 text-gray-300 whitespace-nowrap">{toBn(format(parseISO(job.deadline), 'dd/MM/yyyy'))}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <p className="mt-8"><Link to="/jobs" className="text-emerald-400 font-semibold hover:text-emerald-300">সব চাকরির খবর দেখুন</Link></p>
         </div>
       </div>
       <Footer />
